@@ -1,0 +1,80 @@
+✅ 1. 기상청 API (공공데이터 포털)
+🇰🇷 한국 공식 기상 데이터
+제공자: 기상청 (공공데이터포털)
+
+특징:
+
+신뢰도 높은 실시간 관측 및 예보 데이터
+
+전국 단위 또는 특정 지역(읍/면/동)별 데이터 제공
+
+단기예보, 중기예보, 초단기 실황 등 다양한 데이터 제공
+
+요청 주기: 초단기 실황은 1시간마다, 단기예보는 3시간 간격 등
+
+🔧 사용 방법
+공공데이터포털 회원가입
+
+공공데이터포털에서 "기상청 날씨" 검색
+
+예: 기상청_단기예보 조회서비스
+
+신청 후 API 키 발급
+
+요청 예시 (단기예보 조회):
+GET https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst
+?serviceKey=발급받은키
+&numOfRows=10
+&pageNo=1
+&dataType=JSON
+&base_date=20250402
+&base_time=0500
+&nx=60
+&ny=127
+nx, ny는 격자 좌표 (예: 서울 강남은 61,126)
+
+✅ 2. OpenWeatherMap
+🌍 글로벌 날씨 API – 한국도 지원
+제공자: https://openweathermap.org
+
+특징:
+
+전 세계 도시 및 좌표 기반 실시간/예보 날씨 제공
+
+JSON 응답, 무료 요금제 있음
+
+날씨 상태, 습도, 바람, 아이콘 등 포함
+
+🔧 사용 방법
+OpenWeatherMap 회원가입
+
+"Current Weather Data" API 키 발급
+
+요청 예시:
+GET https://api.openweathermap.org/data/2.5/weather?q=Seoul,KR&appid=YOUR_API_KEY&units=metric
+
+응답 예시:
+
+json
+복사
+편집
+{
+  "weather": [{ "description": "clear sky" }],
+  "main": { "temp": 17.3, "humidity": 45 },
+  "wind": { "speed": 2.6 }
+}
+🆚 어떤 걸 쓰면 좋을까?
+항목	기상청 API	OpenWeatherMap
+제공 언어	한글 / XML/JSON	영어 / JSON
+정확도 및 범위	한국 지역에 최적화	글로벌 커버리지
+API 사용 난이도	복잡함 (좌표, 시간 등 필요)	비교적 간단
+라이선스/제약	무료이지만 일일 요청 제한 있음	무료 요금제 + 유료 옵션 있음
+실시간 데이터	있음 (초단기 실황 등)	있음
+✅ 추천 조합
+정확한 한국 지역 날씨가 필요 → 기상청 API
+
+빠르게 적용하고 싶거나, 테스트 용도로 → OpenWeatherMap
+
+
+
+
